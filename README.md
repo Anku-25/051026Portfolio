@@ -1,30 +1,33 @@
-# Digital Marketer Portfolio Website
+# Digital Marketer Portfolio Website — Ankita Mishra
 
-A high-converting, modern portfolio built specifically for digital marketers, growth specialists, and performance advertisers.
+A tactile, editorial-journal portfolio built for **Ankita Mishra**, Digital Marketer & Growth Strategist specializing in WordPress websites, Canva brand kits & reels, Email/WhatsApp funnels, Social Media, Paid Ads, SEO, and Business Development.
 
-## 📁 File Structure
+## File Structure
 
 ```text
-051026Portfolio/
+khushi/
 │
-├── index.html              # Home Page (Introduction, Key Metrics, Services, Testimonials)
-├── work.html               # Portfolio & Case Studies (Dynamic filter by SEO, PPC, Social, Email, CRO)
-├── contact.html            # Contact Page (Inquiry form, contact info, calendar & social links)
+├── index.html              # Home Page (Hero banner, Editorial profile spread, Growth Playbook carousel)
+├── work.html               # Selected work examples with category filters
+├── contact.html            # Direct channels and an inquiry draft form
+├── vercel.json             # Vercel static hosting configuration
 │
 ├── css/
-│   ├── style.css           # Core styling, color variables, typography, and layout
-│   └── responsive.css      # Mobile and tablet responsiveness
+│   ├── style.css           # Core styling, palette variables, typography, and layout
+│   └── responsive.css      # Tablet and mobile responsive styles
 │
 ├── js/
-│   ├── main.js             # Mobile navigation menu & dynamic footer year
-│   └── filter.js           # Interactive category filtering logic for projects
+│   ├── main.js             # Accessible nav menu toggle, Playbook carousel, contact form & clipboard helpers
+│   └── filter.js           # Work category filters and result count
 │
 └── assets/
+    ├── photo.png           # Polaroid profile portrait
     └── images/
-        └── projects/       # Add your campaign screenshots, graphs & banners here
+        └── projects/       # Optional folder for future campaign screenshots & banners
 ```
 
-## 🚀 How to Preview & Open
-1. Double-click `index.html` in your file explorer to open it in your browser (Google Chrome, Edge, etc.).
-2. You can switch between pages using the top navigation bar.
-3. On `work.html`, click any filter button (**SEO**, **Google Ads / PPC**, **Paid Social**, etc.) to test the filtering animation.
+## How to Preview & Open
+1. Double-click `index.html` in your file explorer (or serve the folder with any static server) to open it in your browser.
+2. Use **Home**, **Work**, and **Contact** in the desktop header or open the torn-paper menu on mobile.
+3. On `work.html`, select a category to filter the examples. Use the left and right arrow keys to move between filters from the keyboard.
+4. On `contact.html`, choose **Prepare email** to create a draft. Open it in Gmail or your mail app to send it, or copy the draft to another email client.

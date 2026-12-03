@@ -5,13 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contact Us | Ankita Mishra</title>
   <meta name="description" content="Get in touch with Ankita Mishra for marketing consulting, freelance campaigns, or full-time opportunities.">
+  <meta property="og:title" content="Contact Us | Ankita Mishra">
+  <meta property="og:description" content="Get in touch with Ankita Mishra for marketing consulting, WordPress websites, or full-time opportunities.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/photo.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2385181F'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='34' fill='%23E5A823'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&family=Fredoka:wght@600;700&display=swap">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
 
-  <!-- HEADER / NAVBAR: Left: Ankita Mishra | Right: 3 Lines with Torn Page Dropdown -->
-  <nav class="navbar">
+  <nav class="navbar" aria-label="Primary">
     <div class="container nav-container">
       
       <!-- Left: Name -->
@@ -19,9 +27,9 @@
         <span class="nav-name-dot"></span> Ankita Mishra
       </a>
 
-      <!-- Right: 3 Lines with Torn Page Dropdown Menu -->
+      <!-- Inline navigation on desktop and torn-paper menu on mobile -->
       <div class="nav-menu-wrapper" id="navMenuWrapper">
-        <button class="hamburger-btn" aria-label="Open Navigation Menu" id="hamburgerBtn">
+        <button type="button" class="hamburger-btn" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="tornDropdown" id="hamburgerBtn">
           <span class="hamburger-line"></span>
           <span class="hamburger-line"></span>
           <span class="hamburger-line"></span>
@@ -29,16 +37,16 @@
 
         <!-- Torn Journal Page Dropdown in the Corner -->
         <div class="torn-page-dropdown" id="tornDropdown">
-          <div class="torn-dropdown-tape"></div>
+          <div class="torn-dropdown-tape" aria-hidden="true"></div>
 
           <div class="torn-dropdown-content">
             <a href="index.html" class="torn-menu-link">Home</a>
             <a href="work.html" class="torn-menu-link">Work</a>
-            <a href="contact.html" class="torn-menu-link active">Contact Us</a>
+            <a href="contact.html" class="torn-menu-link" aria-current="page">Contact</a>
           </div>
 
           <!-- Ripped Paper Bottom Deckle Edge -->
-          <svg class="torn-bottom-edge" viewBox="0 0 220 24" preserveAspectRatio="none">
+          <svg class="torn-bottom-edge" viewBox="0 0 220 24" preserveAspectRatio="none" aria-hidden="true">
             <path d="M 0 0 L 220 0 L 220 8 Q 205 18 190 6 Q 175 22 160 10 Q 145 20 130 8 Q 115 22 100 12 Q 85 24 70 8 Q 55 18 40 6 Q 25 20 10 8 L 0 16 Z" />
           </svg>
         </div>
@@ -52,7 +60,7 @@
     <div class="container text-center">
       <div class="section-header">
         <span class="section-badge">Get In Touch</span>
-        <h2>Let's Discuss Your <span class="hero-highlight-red">Growth Targets</span></h2>
+        <h1>Let's Discuss Your <span class="hero-highlight-red">Growth Targets</span></h1>
         <p>Whether you need a full marketing audit, high-converting campaigns, or custom WordPress development, let's connect.</p>
       </div>
     </div>
@@ -92,10 +100,10 @@
               <div class="info-text">
                 <span class="info-label">Email Address</span>
                 <div class="info-interactive-row">
-                  <a href="mailto:048.ankitamishra@gmail.com" class="channel-link-text" title="Send email to Ankita">
+                  <a href="mailto:048.ankitamishra@gmail.com" class="channel-link-text" id="contactEmail">
                     048.ankitamishra@gmail.com
                   </a>
-                  <button type="button" class="copy-email-btn" id="copyEmailBtn" title="Copy email to clipboard" aria-label="Copy email">
+                  <button type="button" class="copy-email-btn" id="copyEmailBtn" aria-label="Copy email address" hidden>
                     <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                       <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
@@ -103,6 +111,7 @@
                     <span class="copy-btn-label">Copy</span>
                   </button>
                 </div>
+                <p id="copyEmailStatus" class="copy-feedback" role="status"></p>
               </div>
             </div>
 
@@ -156,30 +165,29 @@
 
           <div class="form-card-header">
             <span class="contact-card-kicker">Quick Inquiry</span>
-            <h3>Send a Message</h3>
-            <p>Tell me about your goals, current bottlenecks, or timeline &mdash; let's build something remarkable.</p>
+            <h3>Prepare an Inquiry</h3>
+            <p>Enter your project details, then choose how to send the draft.</p>
           </div>
 
-          <form id="contact-form" class="styled-contact-form" novalidate>
+          <noscript><p>Use the email address under Direct Channels to send your inquiry.</p></noscript>
+          <form id="contact-form" class="styled-contact-form" novalidate hidden>
             <div class="form-row-2col">
               <div class="form-group">
                 <label for="name">Your Full Name <span class="required-star">*</span></label>
-                <input type="text" id="name" name="name" class="form-control" placeholder="e.g. John Deo" required>
+                <input type="text" id="name" name="name" class="form-control" placeholder="e.g. John Doe" required autocomplete="name" aria-describedby="nameValidationMsg">
+                <div class="field-error" id="nameValidationMsg" aria-live="polite"></div>
               </div>
 
-              <div class="form-group email-form-group">
-                <label for="email">Work Email <span class="required-star">*</span></label>
-                <div class="input-with-status">
-                  <input type="email" id="email" name="email" class="form-control" placeholder="e.g. youremail@gmail.com" required autocomplete="email">
-                  <span class="email-status-icon" id="emailStatusIcon" aria-hidden="true"></span>
-                </div>
-                <div class="email-validation-msg" id="emailValidationMsg" aria-live="polite"></div>
+              <div class="form-group">
+                <label for="email">Email Address <span class="required-star">*</span></label>
+                <input type="email" id="email" name="email" class="form-control" placeholder="e.g. name@example.com" required autocomplete="email" aria-describedby="emailValidationMsg">
+                <div class="field-error" id="emailValidationMsg" aria-live="polite"></div>
               </div>
             </div>
 
             <div class="form-group">
               <label for="service">Area of Collaboration <span class="required-star">*</span></label>
-              <select id="service" name="service" class="form-control form-select" required>
+              <select id="service" name="service" class="form-control form-select" required aria-describedby="serviceValidationMsg">
                 <option value="" disabled selected>Select an area of collaboration...</option>
                 <option value="wordpress">Website Development</option>
                 <option value="canva">Template Designs &amp; Social Media Post</option>
@@ -189,37 +197,31 @@
                 <option value="bizdev">Client Management &amp; Business Development</option>
                 <option value="other">Full-Time Opportunity / General Inquiry</option>
               </select>
+              <div class="field-error" id="serviceValidationMsg" aria-live="polite"></div>
             </div>
 
             <div class="form-group">
               <label for="message">Project Details &amp; Objectives <span class="required-star">*</span></label>
-              <textarea id="message" name="message" class="form-control" rows="4" placeholder="Share your vision, current bottlenecks, target audience, or timeline..." required></textarea>
+              <textarea id="message" name="message" class="form-control" rows="4" placeholder="Share your vision, current bottlenecks, target audience, or timeline..." required aria-describedby="messageValidationMsg"></textarea>
+              <div class="field-error" id="messageValidationMsg" aria-live="polite"></div>
             </div>
 
-            <button type="submit" class="btn btn-primary btn-yellow-contrast contact-submit-btn" id="submitContactBtn">
-              <span>Send Message</span>
-              <span class="submit-arrow">&rarr;</span>
+            <button type="submit" class="btn btn-primary btn-yellow-contrast contact-submit-btn">
+              <span>Prepare email</span>
+              <span class="submit-arrow" aria-hidden="true">&rarr;</span>
             </button>
 
-            <!-- Direct Dispatch Feedback Banner -->
-            <div class="form-success-banner" id="formSuccessBanner" style="display: none;">
-              <div class="success-icon">&#10003;</div>
-              <div class="success-text" style="width: 100%;">
-                <strong>Opening Gmail with Your Pre-Filled Message...</strong>
-                <p>Your message has been pre-filled for <strong>048.ankitamishra@gmail.com</strong>. Simply hit <strong>"Send"</strong> in Gmail!</p>
-                <div class="mail-client-options" style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
-                  <a href="#" id="directGmailLink" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="font-size: 0.82rem; padding: 7px 14px; background: #D93025; border-color: #261C14; color: #FFFFFF;">
-                    Open Gmail Web &rarr;
-                  </a>
-                  <a href="#" id="directDefaultMailLink" class="btn btn-secondary" style="font-size: 0.82rem; padding: 7px 14px;">
-                    Open Outlook / Mail App &rarr;
-                  </a>
-                  <button type="button" id="copyMessageTextBtn" class="copy-email-btn" style="padding: 7px 12px; font-size: 0.82rem;">
-                    Copy Message Text
-                  </button>
-                </div>
+            <section class="email-draft" id="emailDraft" aria-labelledby="emailDraftTitle" hidden>
+              <h4 id="emailDraftTitle" tabindex="-1">Your email draft is ready</h4>
+              <p>Open the draft and press Send in your email app, or copy it to send from any account.</p>
+              <div class="mail-client-options">
+                <a id="directGmailLink" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open Gmail <span aria-hidden="true">&nearr;</span></a>
+                <a id="directDefaultMailLink" class="btn btn-secondary">Open email app</a>
+                <button type="button" id="copyMessageTextBtn" class="copy-email-btn">Copy email draft</button>
               </div>
-            </div>
+              <p id="copyDraftStatus" class="copy-feedback" role="status"></p>
+              <textarea id="manualEmailDraft" class="form-control" aria-label="Email draft text" rows="6" readonly hidden></textarea>
+            </section>
           </form>
         </div>
 

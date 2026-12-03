@@ -1,30 +1,45 @@
 // ===================================================================
-// MAIN JAVASCRIPT - Paintbrush Cursor Follower, Torn Nav Menu Toggle, Utilities
+// MAIN JAVASCRIPT - Torn Nav Menu Toggle, Carousel, Contact Form & Utilities
 // ===================================================================
 
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Torn Page Menu Toggle (Hover works via CSS, click support for mobile & desktop)
+  // 1. Torn Page Menu Toggle (Accessible click, outside-click & Escape support)
   const navMenuWrapper = document.getElementById('navMenuWrapper');
   const hamburgerBtn = document.getElementById('hamburgerBtn');
+  const mobileMenu = window.matchMedia('(max-width: 768px)');
+
+  function setMenuOpen(isOpen) {
+    if (!navMenuWrapper || !hamburgerBtn) return;
+    navMenuWrapper.classList.toggle('is-open', isOpen);
+    hamburgerBtn.setAttribute('aria-expanded', String(isOpen));
+    hamburgerBtn.setAttribute('aria-label', isOpen ? 'Close Navigation Menu' : 'Open Navigation Menu');
+  }
 
   if (navMenuWrapper && hamburgerBtn) {
-    hamburgerBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      navMenuWrapper.classList.toggle('is-open');
+    navMenuWrapper.classList.add('has-menu-toggle');
+    hamburgerBtn.addEventListener('click', () => {
+      const willOpen = !navMenuWrapper.classList.contains('is-open');
+      setMenuOpen(willOpen);
     });
 
     // Close when clicking anywhere outside
     document.addEventListener('click', (e) => {
-      if (!navMenuWrapper.contains(e.target)) {
-        navMenuWrapper.classList.remove('is-open');
+      if (!navMenuWrapper.contains(e.target) && navMenuWrapper.classList.contains('is-open')) {
+        setMenuOpen(false);
       }
     });
 
+    mobileMenu.addEventListener('change', () => setMenuOpen(false));
+
     // Close when pressing Escape key
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        navMenuWrapper.classList.remove('is-open');
+      if (e.key === 'Escape' && navMenuWrapper.classList.contains('is-open')) {
+        setMenuOpen(false);
+        hamburgerBtn.focus();
       }
+    });
+    navMenuWrapper.addEventListener('focusout', (e) => {
+      if (!navMenuWrapper.contains(e.relatedTarget)) setMenuOpen(false);
     });
   }
 
@@ -37,320 +52,247 @@ document.addEventListener('DOMContentLoaded', () => {
   // 3. Interactive Growth Playbook Carousel Controller
   setupPlaybookCarousel();
 
-  // 4. Contact Page Interactions (One-Click Copy & Tactile Form Dispatch)
+  // 4. Contact Page Interactions (One-Click Copy & Email Draft)
   setupContactInteractions();
 });
+
+async function copyTextToClipboard(text) {
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+  } catch {
+    // Some browsers restrict Clipboard API access, so try the selection fallback.
+  }
+
+  const previousFocus = document.activeElement;
+  const tempInput = document.createElement('textarea');
+  tempInput.value = text;
+  tempInput.readOnly = true;
+  tempInput.style.position = 'fixed';
+  tempInput.style.opacity = '0';
+  document.body.appendChild(tempInput);
+
+  try {
+    tempInput.select();
+    if (!document.execCommand('copy')) throw new Error('Clipboard copy failed');
+  } finally {
+    tempInput.remove();
+    previousFocus?.focus({ preventScroll: true });
+  }
+}
 
 function setupPlaybookCarousel() {
   const wrapper = document.getElementById('playbookCarouselWrapper');
   const track = document.getElementById('playbookCarouselTrack');
+  if (!wrapper || !track) return;
+
+  const cards = Array.from(track.querySelectorAll('.playbook-card'));
+  if (!cards.length) return;
+
   const prevBtn = document.getElementById('playbookPrevBtn');
   const nextBtn = document.getElementById('playbookNextBtn');
   const dotsContainer = document.getElementById('playbookCarouselDots');
-  const counterEl = document.querySelector('.counter-current');
+  const controls = prevBtn.closest('.carousel-controls-bar');
+  const counterCurrent = controls.querySelector('.counter-current');
+  const counterTotal = controls.querySelector('.counter-total');
+  let snapPositions = [];
+  let activeIndex = -1;
 
-  if (!wrapper || !track) return;
-
-  const cards = track.querySelectorAll('.playbook-card');
-  const dots = dotsContainer ? dotsContainer.querySelectorAll('.carousel-dot') : [];
-  const totalCards = cards.length;
-
-  function getCardWidth() {
-    if (cards.length === 0) return 380;
-    const firstCard = cards[0];
-    const style = window.getComputedStyle(firstCard);
-    const gap = parseFloat(window.getComputedStyle(track).gap) || 26;
-    return firstCard.offsetWidth + gap;
-  }
-
-  function getActiveIndex() {
-    const scrollLeft = wrapper.scrollLeft;
-    const cardWidth = getCardWidth();
-    return Math.min(totalCards - 1, Math.max(0, Math.round(scrollLeft / cardWidth)));
-  }
+  // Reuse the same dots when the viewport changes.
+  const dots = cards.map((_, index) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'carousel-dot';
+    dot.setAttribute('aria-label', 'Go to carousel position ' + (index + 1));
+    dot.setAttribute('aria-controls', wrapper.id);
+    dot.addEventListener('click', () => goTo(index));
+    dotsContainer.appendChild(dot);
+    return dot;
+  });
 
   function updateControls() {
-    const currentIndex = getActiveIndex();
+    const offset = wrapper.scrollLeft;
+    let closestIndex = 0;
 
-    // Update Counter (01 to 06)
-    if (counterEl) {
-      counterEl.textContent = String(currentIndex + 1).padStart(2, '0');
-    }
-
-    // Update Dots
-    dots.forEach((dot, idx) => {
-      dot.classList.toggle('active', idx === currentIndex);
+    snapPositions.forEach((position, index) => {
+      if (Math.abs(offset - position) < Math.abs(offset - snapPositions[closestIndex])) {
+        closestIndex = index;
+      }
     });
 
-    // Update Prev / Next Buttons
-    if (prevBtn) {
-      prevBtn.disabled = wrapper.scrollLeft <= 5;
-    }
-    if (nextBtn) {
-      const maxScroll = wrapper.scrollWidth - wrapper.clientWidth - 5;
-      nextBtn.disabled = wrapper.scrollLeft >= maxScroll;
-    }
-  }
+    if (closestIndex === activeIndex) return;
+    activeIndex = closestIndex;
+    counterCurrent.textContent = String(activeIndex + 1).padStart(2, '0');
 
-  // Prev / Next button listeners
-  if (prevBtn) {
-    prevBtn.addEventListener('click', () => {
-      const cardWidth = getCardWidth();
-      wrapper.scrollBy({ left: -cardWidth, behavior: 'smooth' });
+    dots.forEach((dot, index) => {
+      if (index === activeIndex) {
+        dot.setAttribute('aria-current', 'true');
+      } else {
+        dot.removeAttribute('aria-current');
+      }
     });
+
+    prevBtn.setAttribute('aria-disabled', String(activeIndex === 0));
+    nextBtn.setAttribute('aria-disabled', String(activeIndex === snapPositions.length - 1));
   }
 
-  if (nextBtn) {
-    nextBtn.addEventListener('click', () => {
-      const cardWidth = getCardWidth();
-      wrapper.scrollBy({ left: cardWidth, behavior: 'smooth' });
-    });
+  function measureSnapPositions() {
+    const firstCardLeft = cards[0].getBoundingClientRect().left;
+    const maxScroll = wrapper.scrollWidth - wrapper.clientWidth;
+
+    // Several card starts can share the same end stop when multiple cards fit.
+    snapPositions = Array.from(new Set(cards.map(card => {
+      const cardLeft = Math.round(card.getBoundingClientRect().left - firstCardLeft);
+      return Math.min(cardLeft, maxScroll);
+    })));
+
+    controls.hidden = snapPositions.length < 2;
+    dotsContainer.hidden = controls.hidden;
+    counterTotal.textContent = String(snapPositions.length).padStart(2, '0');
+    dots.forEach((dot, index) => { dot.hidden = index >= snapPositions.length; });
+    activeIndex = -1;
+    updateControls();
   }
 
-  // Dots click navigation
-  dots.forEach((dot, index) => {
-    dot.addEventListener('click', () => {
-      const cardWidth = getCardWidth();
-      wrapper.scrollTo({ left: index * cardWidth, behavior: 'smooth' });
+  function goTo(index) {
+    if (index < 0 || index >= snapPositions.length) return;
+    wrapper.scrollTo({ left: snapPositions[index] });
+  }
+
+  prevBtn.addEventListener('click', () => goTo(activeIndex - 1));
+  nextBtn.addEventListener('click', () => goTo(activeIndex + 1));
+  wrapper.addEventListener('scroll', updateControls, { passive: true });
+  measureSnapPositions();
+
+  const observer = new ResizeObserver(measureSnapPositions);
+  observer.observe(wrapper);
+  observer.observe(track);
+}
+
+function setupContactInteractions() {
+  const form = document.getElementById('contact-form');
+  if (!form) return;
+
+  const emailLink = document.getElementById('contactEmail');
+  const recipient = emailLink.textContent.trim();
+  const copyEmailBtn = document.getElementById('copyEmailBtn');
+  const copyEmailStatus = document.getElementById('copyEmailStatus');
+  const service = form.elements.service;
+  const draft = document.getElementById('emailDraft');
+  const draftTitle = document.getElementById('emailDraftTitle');
+  const gmailLink = document.getElementById('directGmailLink');
+  const mailLink = document.getElementById('directDefaultMailLink');
+  const copyDraftBtn = document.getElementById('copyMessageTextBtn');
+  const copyDraftStatus = document.getElementById('copyDraftStatus');
+  const manualDraft = document.getElementById('manualEmailDraft');
+  let preparedText = '';
+
+  const requestedService = new URLSearchParams(window.location.search).get('service');
+  if (requestedService && Array.from(service.options).some(option => option.value === requestedService)) {
+    service.value = requestedService;
+  }
+
+  copyEmailBtn.addEventListener('click', async () => {
+    try {
+      await copyTextToClipboard(recipient);
+      copyEmailStatus.textContent = 'Email address copied.';
+    } catch {
+      copyEmailStatus.textContent = 'Select and copy the email address above.';
+    }
+  });
+  copyEmailBtn.hidden = false;
+
+  const fields = [
+    [form.elements.name, 'Please enter your full name.'],
+    [form.elements.email, 'Please enter your email address.'],
+    [service, 'Please select an area of collaboration.'],
+    [form.elements.message, 'Please share a few details about your project.']
+  ].map(([input, missingMessage]) => ({
+    input,
+    missingMessage,
+    error: document.getElementById(input.getAttribute('aria-describedby'))
+  }));
+
+  function validateField({ input, missingMessage, error }) {
+    let message = '';
+    if (!input.value.trim()) {
+      message = missingMessage;
+    } else if (input.validity.typeMismatch) {
+      message = 'Enter an email address in the format name@example.com.';
+    }
+
+    if (message) {
+      input.setAttribute('aria-invalid', 'true');
+    } else {
+      input.removeAttribute('aria-invalid');
+    }
+
+    if (error.textContent !== message) error.textContent = message;
+    return !message;
+  }
+
+  fields.forEach(field => {
+    field.input.addEventListener('input', () => {
+      draft.hidden = true;
+      if (field.input.hasAttribute('aria-invalid')) validateField(field);
     });
   });
 
-  // Track scroll with throttling for smooth responsive updates
-  let scrollTimeout;
-  wrapper.addEventListener('scroll', () => {
-    clearTimeout(scrollTimeout);
-    scrollTimeout = setTimeout(updateControls, 40);
-  }, { passive: true });
+  copyDraftBtn.addEventListener('click', async () => {
+    const textToCopy = preparedText;
+    try {
+      await copyTextToClipboard(textToCopy);
+      if (draft.hidden || preparedText !== textToCopy) return;
+      manualDraft.hidden = true;
+      copyDraftStatus.textContent = 'Email draft copied.';
+    } catch {
+      if (draft.hidden || preparedText !== textToCopy) return;
+      manualDraft.value = textToCopy;
+      manualDraft.hidden = false;
+      manualDraft.focus();
+      manualDraft.select();
+      copyDraftStatus.textContent = 'Copy the selected draft text.';
+    }
+  });
 
-  // Initial update
-  setTimeout(updateControls, 100);
-  window.addEventListener('resize', updateControls);
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+
+    const invalidFields = fields.filter(field => !validateField(field));
+    if (invalidFields.length) {
+      draft.hidden = true;
+      invalidFields[0].input.focus();
+      return;
+    }
+
+    const name = form.elements.name.value.trim();
+    const email = form.elements.email.value.trim();
+    const project = form.elements.message.value.trim();
+    const serviceLabel = service.options[service.selectedIndex].text;
+    const subject = 'Portfolio inquiry: ' + name + ' - ' + serviceLabel;
+    const body = [
+      'Hi Ankita,',
+      '',
+      'Name: ' + name,
+      'Email: ' + email,
+      'Area of collaboration: ' + serviceLabel,
+      '',
+      'Project details:',
+      project.replace(/\r?\n/g, '\r\n')
+    ].join('\r\n');
+
+    const gmailParams = new URLSearchParams({ view: 'cm', fs: '1', to: recipient, su: subject, body });
+    gmailLink.href = 'https://mail.google.com/mail/?' + gmailParams;
+    mailLink.href = 'mailto:' + recipient + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    preparedText = ['To: ' + recipient, 'Subject: ' + subject, '', body].join('\r\n');
+
+    copyDraftStatus.textContent = '';
+    manualDraft.hidden = true;
+    draft.hidden = false;
+    draftTitle.focus();
+  });
+
+  form.hidden = false;
 }
-
-// 4. Contact Page Interactive Features
-function setupContactInteractions() {
-  // A. One-Click Email Copy
-  const copyEmailBtn = document.getElementById('copyEmailBtn');
-  if (copyEmailBtn) {
-    const emailToCopy = '048.ankitamishra@gmail.com';
-    const labelSpan = copyEmailBtn.querySelector('.copy-btn-label');
-
-    copyEmailBtn.addEventListener('click', async () => {
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(emailToCopy);
-        } else {
-          // Fallback for older browsers
-          const tempInput = document.createElement('textarea');
-          tempInput.value = emailToCopy;
-          tempInput.style.position = 'fixed';
-          tempInput.style.opacity = '0';
-          document.body.appendChild(tempInput);
-          tempInput.select();
-          document.execCommand('copy');
-          document.body.removeChild(tempInput);
-        }
-
-        // Visual feedback
-        copyEmailBtn.classList.add('is-copied');
-        if (labelSpan) labelSpan.textContent = 'Copied! ✓';
-
-        setTimeout(() => {
-          copyEmailBtn.classList.remove('is-copied');
-          if (labelSpan) labelSpan.textContent = 'Copy';
-        }, 2200);
-      } catch (err) {
-        console.warn('Could not copy text: ', err);
-      }
-    });
-  }
-
-  // B. Real-Time Email Verification & Tactile Form Dispatch
-  const contactForm = document.getElementById('contact-form');
-  const emailInput = document.getElementById('email');
-  const emailStatusIcon = document.getElementById('emailStatusIcon');
-  const emailValidationMsg = document.getElementById('emailValidationMsg');
-  const successBanner = document.getElementById('formSuccessBanner');
-  const senderNameSpan = document.getElementById('successSenderName');
-  const submitBtn = document.getElementById('submitContactBtn');
-
-  // Strict email syntax & format validator
-  function validateEmail(email) {
-    if (!email || email.trim() === '') {
-      return { isValid: false, message: 'Work email is required.' };
-    }
-    const cleanEmail = email.trim();
-    const emailRegex = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
-
-    if (!cleanEmail.includes('@')) {
-      return { isValid: false, message: 'Missing "@" in email address.' };
-    }
-    const parts = cleanEmail.split('@');
-    if (parts.length > 2) {
-      return { isValid: false, message: 'Invalid email: too many "@" symbols.' };
-    }
-    const domain = parts[1];
-    if (!domain || !domain.includes('.')) {
-      return { isValid: false, message: 'Please enter a complete domain (e.g. name@company.com).' };
-    }
-    const tld = domain.split('.').pop();
-    if (tld.length < 2) {
-      return { isValid: false, message: 'Domain extension is too short (e.g. .com, .in).' };
-    }
-    if (!emailRegex.test(cleanEmail)) {
-      return { isValid: false, message: 'Please enter a valid email format (e.g. name@company.com).' };
-    }
-    return { isValid: true, message: '✓ Valid email address' };
-  }
-
-  function checkEmailValidity(showErrors = true) {
-    if (!emailInput) return true;
-    const value = emailInput.value.trim();
-
-    if (value === '') {
-      emailInput.classList.remove('is-valid', 'is-invalid');
-      if (emailStatusIcon) emailStatusIcon.textContent = '';
-      if (emailValidationMsg) {
-        emailValidationMsg.textContent = showErrors ? 'Please enter your email address.' : '';
-        emailValidationMsg.className = showErrors ? 'email-validation-msg error-msg' : 'email-validation-msg';
-      }
-      return false;
-    }
-
-    const { isValid, message } = validateEmail(value);
-
-    if (isValid) {
-      emailInput.classList.remove('is-invalid');
-      emailInput.classList.add('is-valid');
-      if (emailStatusIcon) {
-        emailStatusIcon.textContent = '✓';
-        emailStatusIcon.style.color = '#2E7D32';
-      }
-      if (emailValidationMsg) {
-        emailValidationMsg.textContent = message;
-        emailValidationMsg.className = 'email-validation-msg success-msg';
-      }
-      return true;
-    } else {
-      emailInput.classList.remove('is-valid');
-      emailInput.classList.add('is-invalid');
-      if (emailStatusIcon) {
-        emailStatusIcon.textContent = '⚠️';
-        emailStatusIcon.style.color = '#D32F2F';
-      }
-      if (emailValidationMsg) {
-        emailValidationMsg.textContent = message;
-        emailValidationMsg.className = 'email-validation-msg error-msg';
-      }
-      return false;
-    }
-  }
-
-  if (emailInput) {
-    emailInput.addEventListener('input', () => {
-      if (emailInput.value.length >= 4) {
-        checkEmailValidity(true);
-      } else {
-        emailInput.classList.remove('is-valid', 'is-invalid');
-        if (emailStatusIcon) emailStatusIcon.textContent = '';
-        if (emailValidationMsg) {
-          emailValidationMsg.textContent = '';
-          emailValidationMsg.className = 'email-validation-msg';
-        }
-      }
-    });
-    emailInput.addEventListener('blur', () => {
-      if (emailInput.value.trim() !== '') {
-        checkEmailValidity(true);
-      }
-    });
-  }
-
-  // Handle Form Submit
-  if (contactForm && successBanner) {
-    contactForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-
-      // 1. Verify Email First
-      const isEmailValid = checkEmailValidity(true);
-      if (!isEmailValid) {
-        if (emailInput) {
-          const wrapper = emailInput.closest('.input-with-status') || emailInput;
-          wrapper.classList.add('shake-animation');
-          setTimeout(() => wrapper.classList.remove('shake-animation'), 400);
-          emailInput.focus();
-        }
-        return;
-      }
-
-      const nameVal = document.getElementById('name')?.value.trim() || 'Guest';
-      const emailVal = emailInput?.value.trim() || '';
-      const serviceVal = document.getElementById('service')?.value || 'General Growth Inquiry';
-      const messageVal = document.getElementById('message')?.value.trim() || '';
-
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.innerHTML = '<span>Opening Gmail...</span>';
-      }
-
-      // 2. Format Direct Email Details
-      const recipient = '048.ankitamishra@gmail.com';
-      const emailSubject = `Portfolio Inquiry: ${nameVal} - ${serviceVal}`;
-      const emailBody = `Hi Ankita,
-
-My Name: ${nameVal}
-My Work Email: ${emailVal}
-Area of Collaboration: ${serviceVal}
-
-Project Details & Objectives:
-${messageVal}
-
---------------------------------------------------
-Sent directly via Ankita Mishra Portfolio Website`;
-
-      // Web Gmail URL with pre-filled fields (Opens mail.google.com in browser directly!)
-      const gmailWebUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(recipient)}&su=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
-      const mailtoUrl = `mailto:${recipient}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
-
-      // 3. Connect fallback buttons in confirmation banner
-      const gmailBtn = document.getElementById('directGmailLink');
-      const defaultMailBtn = document.getElementById('directDefaultMailLink');
-      const copyMsgBtn = document.getElementById('copyMessageTextBtn');
-
-      if (gmailBtn) gmailBtn.href = gmailWebUrl;
-      if (defaultMailBtn) defaultMailBtn.href = mailtoUrl;
-
-      if (copyMsgBtn) {
-        copyMsgBtn.onclick = () => {
-          navigator.clipboard.writeText(emailBody);
-          copyMsgBtn.textContent = 'Copied! ✓';
-          setTimeout(() => { copyMsgBtn.textContent = 'Copy Message Text'; }, 2200);
-        };
-      }
-
-      // 4. By Default: Open Gmail Web in a new tab!
-      const gmailTab = window.open(gmailWebUrl, '_blank');
-      if (!gmailTab || gmailTab.closed || typeof gmailTab.closed === 'undefined') {
-        // Fallback if browser blocked popup: redirect to Gmail URL
-        window.location.href = gmailWebUrl;
-      }
-
-      // 5. Show on-screen confirmation card
-      successBanner.style.display = 'flex';
-      successBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-
-      if (submitBtn) {
-        submitBtn.innerHTML = '<span>Gmail Opened ✓</span>';
-      }
-
-      setTimeout(() => {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.innerHTML = '<span>Send Message</span> <span class="submit-arrow">&rarr;</span>';
-        }
-      }, 3500);
-    });
-  }
-}
-
-
