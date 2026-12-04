@@ -3,15 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Work & Campaigns | Ankita Mishra</title>
-  <meta name="description" content="Explore selected digital marketing case studies, campaigns, and measurable results.">
+  <title>Work &amp; Campaigns | Ankita Mishra</title>
+  <meta name="description" content="Explore Ankita Mishra’s selected work across WordPress websites, Canva assets, direct marketing, and growth campaigns.">
+  <meta property="og:title" content="Work &amp; Campaigns | Ankita Mishra">
+  <meta property="og:description" content="Tactile showcase of 14+ custom WordPress websites, Canva assets, direct funnels &amp; growth systems.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/photo.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2385181F'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='34' fill='%23E5A823'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&family=Fredoka:wght@600;700&display=swap">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
 
-  <!-- HEADER / NAVBAR: Left: Ankita Mishra | Right: 3 Lines with Torn Page Dropdown -->
-  <nav class="navbar">
+  <nav class="navbar" aria-label="Primary">
     <div class="container nav-container">
       
       <!-- Left: Name -->
@@ -19,9 +27,9 @@
         <span class="nav-name-dot"></span> Ankita Mishra
       </a>
 
-      <!-- Right: 3 Lines with Torn Page Dropdown Menu -->
+      <!-- Inline navigation on desktop and torn-paper menu on mobile -->
       <div class="nav-menu-wrapper" id="navMenuWrapper">
-        <button class="hamburger-btn" aria-label="Open Navigation Menu" id="hamburgerBtn">
+        <button type="button" class="hamburger-btn" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="tornDropdown" id="hamburgerBtn">
           <span class="hamburger-line"></span>
           <span class="hamburger-line"></span>
           <span class="hamburger-line"></span>
@@ -29,16 +37,16 @@
 
         <!-- Torn Journal Page Dropdown in the Corner -->
         <div class="torn-page-dropdown" id="tornDropdown">
-          <div class="torn-dropdown-tape"></div>
+          <div class="torn-dropdown-tape" aria-hidden="true"></div>
 
           <div class="torn-dropdown-content">
             <a href="index.html" class="torn-menu-link">Home</a>
-            <a href="work.html" class="torn-menu-link active">Work</a>
-            <a href="contact.html" class="torn-menu-link">Contact Us</a>
+            <a href="work.html" class="torn-menu-link" aria-current="page">Work</a>
+            <a href="contact.html" class="torn-menu-link">Contact</a>
           </div>
 
           <!-- Ripped Paper Bottom Deckle Edge -->
-          <svg class="torn-bottom-edge" viewBox="0 0 220 24" preserveAspectRatio="none">
+          <svg class="torn-bottom-edge" viewBox="0 0 220 24" preserveAspectRatio="none" aria-hidden="true">
             <path d="M 0 0 L 220 0 L 220 8 Q 205 18 190 6 Q 175 22 160 10 Q 145 20 130 8 Q 115 22 100 12 Q 85 24 70 8 Q 55 18 40 6 Q 25 20 10 8 L 0 16 Z" />
           </svg>
         </div>
@@ -51,44 +59,19 @@
   <header class="work-journal-hero">
     <div class="container work-header-wrap">
       
-      <span class="section-badge badge-journal-yellow">&#9733; Case Dossier &amp; Builds</span>
       <h1 class="work-journal-title">Selected Works &amp; <span class="highlight-yellow">Campaigns</span></h1>
-      <p class="work-journal-sub">Tactile showcase of 14+ custom WordPress websites, Canva assets, direct funnels &amp; growth systems.</p>
+      <p class="work-journal-sub">A closer look at the websites, content, and campaigns I’ve worked on.</p>
 
-      <!-- Handwritten Cursive Guide Note -->
-      <div class="work-handwritten-guide">
-        <span class="guide-text">&#9733; click divider tabs to filter &bull; live links on each file card</span>
-        <span class="guide-arrow">&#8600;</span>
-      </div>
-
-      <!-- TACTILE JOURNAL FILTER TABS (INDEX TAB BOOKMARK DESIGN) -->
-      <div class="journal-filter-bar">
-        <div class="journal-filter-tabs" role="tablist">
-          <button class="journal-tab-btn active" data-filter="all">
-            <span class="tab-index">ALL</span>
-            <span class="tab-label">All Files</span>
-          </button>
-          <button class="journal-tab-btn" data-filter="wordpress">
-            <span class="tab-index">01</span>
-            <span class="tab-label">&#9733; WordPress</span>
-          </button>
-          <button class="journal-tab-btn" data-filter="canva">
-            <span class="tab-index">02</span>
-            <span class="tab-label">Canva &amp; Reels</span>
-          </button>
-          <button class="journal-tab-btn" data-filter="direct">
-            <span class="tab-index">03</span>
-            <span class="tab-label">Email &amp; WA</span>
-          </button>
-          <button class="journal-tab-btn" data-filter="social">
-            <span class="tab-index">04</span>
-            <span class="tab-label">Social Media</span>
-          </button>
-          <button class="journal-tab-btn" data-filter="growth">
-            <span class="tab-index">05</span>
-            <span class="tab-label">Paid Ads &amp; BizDev</span>
-          </button>
+      <div class="journal-filter-bar" hidden>
+        <div class="journal-filter-tabs" role="toolbar" aria-label="Filter projects by category">
+          <button type="button" class="journal-tab-btn" aria-pressed="true" aria-controls="projectsGrid" data-filter="all">All Work</button>
+          <button type="button" class="journal-tab-btn" aria-pressed="false" aria-controls="projectsGrid" data-filter="wordpress" tabindex="-1">WordPress</button>
+          <button type="button" class="journal-tab-btn" aria-pressed="false" aria-controls="projectsGrid" data-filter="canva" tabindex="-1">Canva &amp; Reels</button>
+          <button type="button" class="journal-tab-btn" aria-pressed="false" aria-controls="projectsGrid" data-filter="direct" tabindex="-1">Email &amp; WhatsApp</button>
+          <button type="button" class="journal-tab-btn" aria-pressed="false" aria-controls="projectsGrid" data-filter="social" tabindex="-1">Social Media</button>
+          <button type="button" class="journal-tab-btn" aria-pressed="false" aria-controls="projectsGrid" data-filter="growth" tabindex="-1">Paid Ads, SEO &amp; BizDev</button>
         </div>
+        <p class="project-filter-status" id="projectFilterStatus" role="status" aria-atomic="true"></p>
       </div>
 
     </div>
@@ -104,30 +87,29 @@
   <!-- SECTION 2: EDITORIAL DOSSIER CARDS (UNCLUTTERED, DIRECT LINKS) -->
   <main class="work-grid-section">
     <div class="container">
-      <div class="projects-grid">
+      <div class="projects-grid" id="projectsGrid">
 
         <!-- Card 1: WordPress (Mustard Highlight Washi Tape) -->
         <article class="journal-work-card" data-category="wordpress">
           <div class="card-washi-tape" aria-hidden="true"></div>
           
           <div class="journal-card-top">
-            <span class="card-category-pill pill-yellow">&#9733; WordPress Sites</span>
-            <span class="card-entry-stamp">FILE #01</span>
+            <span class="card-category-pill pill-yellow">WordPress Sites</span>
           </div>
 
           <div class="journal-card-body">
-            <h3>14+ Custom Business &amp; E-Commerce Sites</h3>
-            <p class="card-short-desc">Custom-developed responsive WordPress platforms with fast load speeds, clean typography, SEO readiness, and automated lead capture.</p>
-            
-            <div class="card-tags-row">
-              <span class="card-micro-tag">14+ Sites Live</span>
-              <span class="card-micro-tag">100% Mobile Ready</span>
-              <span class="card-micro-tag">Speed Tuned</span>
-            </div>
+            <h2>Business &amp; E-Commerce Websites</h2>
+            <dl class="case-study-details">
+              <dt>Project need</dt>
+              <dd>Mobile-friendly sites for businesses that needed online storefronts or a way to capture leads.</dd>
+              <dt>My role</dt>
+              <dd>Built custom WordPress sites with responsive layouts, on-page SEO foundations, and automated lead capture.</dd>
+              <dt>Delivered</dt>
+              <dd>14+ business and e-commerce sites.</dd>
+            </dl>
 
             <div class="card-actions-area">
-              <a href="https://wordpress.org" target="_blank" class="journal-link-btn link-btn-primary">Live Demo &rarr;</a>
-              <a href="contact.html" class="journal-link-btn link-btn-secondary">Inquire &rarr;</a>
+              <a href="contact.html?service=wordpress" class="journal-link-btn link-btn-primary">Request Live Links &rarr;</a>
             </div>
           </div>
         </article>
@@ -138,22 +120,21 @@
 
           <div class="journal-card-top">
             <span class="card-category-pill">Canva &amp; Reels</span>
-            <span class="card-entry-stamp">FILE #02</span>
           </div>
 
           <div class="journal-card-body">
-            <h3>Instagram Reels &amp; Brand Templates</h3>
-            <p class="card-short-desc">Engaging short-form video reels with scroll-stopping hooks and custom multi-slide template packs tailored for organic social virality.</p>
-
-            <div class="card-tags-row">
-              <span class="card-micro-tag">100+ Visual Assets</span>
-              <span class="card-micro-tag">Reels &amp; Carousels</span>
-              <span class="card-micro-tag">Canva Pro</span>
-            </div>
+            <h2>Instagram Reels &amp; Brand Templates</h2>
+            <dl class="case-study-details">
+              <dt>Project need</dt>
+              <dd>A consistent brand look across short-form videos and social posts.</dd>
+              <dt>My role</dt>
+              <dd>Designed reusable Canva templates and edited reels around a clear opening hook.</dd>
+              <dt>Delivered</dt>
+              <dd>Canva template packs, multi-slide carousels, and short-form reels.</dd>
+            </dl>
 
             <div class="card-actions-area">
-              <a href="https://instagram.com" target="_blank" class="journal-link-btn link-btn-primary">View Reel &rarr;</a>
-              <a href="contact.html" class="journal-link-btn link-btn-secondary">Request Kit &rarr;</a>
+              <a href="contact.html?service=canva" class="journal-link-btn link-btn-primary">Request Reel Samples &rarr;</a>
             </div>
           </div>
         </article>
@@ -164,22 +145,21 @@
 
           <div class="journal-card-top">
             <span class="card-category-pill">Direct Outreach</span>
-            <span class="card-entry-stamp">FILE #03</span>
           </div>
 
           <div class="journal-card-body">
-            <h3>Email &amp; WhatsApp Broadcast Funnels</h3>
-            <p class="card-short-desc">Targeted multi-touch email sequences and WhatsApp broadcast channels deployed for domestic and international client lead nurturing.</p>
-
-            <div class="card-tags-row">
-              <span class="card-micro-tag">Domestic &amp; Global</span>
-              <span class="card-micro-tag">38%+ Read Rate</span>
-              <span class="card-micro-tag">CRM Linked</span>
-            </div>
+            <h2>Email &amp; WhatsApp Broadcast Funnels</h2>
+            <dl class="case-study-details">
+              <dt>Project need</dt>
+              <dd>Follow up with domestic and international prospects across two channels.</dd>
+              <dt>My role</dt>
+              <dd>Built multi-touch email sequences and created WhatsApp broadcasts linked to the CRM.</dd>
+              <dt>Delivered</dt>
+              <dd>Targeted lead-nurturing sequences by email and WhatsApp.</dd>
+            </dl>
 
             <div class="card-actions-area">
-              <a href="https://wa.me/" target="_blank" class="journal-link-btn link-btn-primary">View Funnel &rarr;</a>
-              <a href="contact.html" class="journal-link-btn link-btn-secondary">Discuss Flow &rarr;</a>
+              <a href="contact.html?service=direct" class="journal-link-btn link-btn-primary">Request Funnel Demo &rarr;</a>
             </div>
           </div>
         </article>
@@ -190,22 +170,21 @@
 
           <div class="journal-card-top">
             <span class="card-category-pill">Social Media</span>
-            <span class="card-entry-stamp">FILE #04</span>
           </div>
 
           <div class="journal-card-body">
-            <h3>360° Social Brand Management &amp; Growth</h3>
-            <p class="card-short-desc">Structured 30-day topical content calendars, strategic hashtag/keyword curation, proactive comment handling, and DM lead qualification.</p>
-
-            <div class="card-tags-row">
-              <span class="card-micro-tag">30-Day Cycles</span>
-              <span class="card-micro-tag">Community Care</span>
-              <span class="card-micro-tag">Organic Reach</span>
-            </div>
+            <h2>Social Content &amp; Community Management</h2>
+            <dl class="case-study-details">
+              <dt>Project need</dt>
+              <dd>A regular publishing schedule and a process for responding to followers and incoming leads.</dd>
+              <dt>My role</dt>
+              <dd>Planned content, researched keywords and hashtags, handled comments, and qualified leads in DMs.</dd>
+              <dt>Delivered</dt>
+              <dd>30-day content calendars and ongoing community management.</dd>
+            </dl>
 
             <div class="card-actions-area">
-              <a href="https://www.linkedin.com/in/ankuuuuuu/" target="_blank" rel="noopener noreferrer" class="journal-link-btn link-btn-primary">View Channel &rarr;</a>
-              <a href="contact.html" class="journal-link-btn link-btn-secondary">Inquire &rarr;</a>
+              <a href="contact.html?service=social" class="journal-link-btn link-btn-primary">Discuss Social Strategy &rarr;</a>
             </div>
           </div>
         </article>
@@ -216,22 +195,21 @@
 
           <div class="journal-card-top">
             <span class="card-category-pill">Paid Ads &amp; SEO</span>
-            <span class="card-entry-stamp">FILE #05</span>
           </div>
 
           <div class="journal-card-body">
-            <h3>Targeted Paid Campaigns &amp; Search SEO</h3>
-            <p class="card-short-desc">Performance-focused Meta and Google ad campaigns coupled with On-Page &amp; Off-Page SEO to drive lower cost-per-lead and top search rankings.</p>
-
-            <div class="card-tags-row">
-              <span class="card-micro-tag">Meta &amp; Google Ads</span>
-              <span class="card-micro-tag">On/Off Page SEO</span>
-              <span class="card-micro-tag">Top Rankings</span>
-            </div>
+            <h2>Paid Campaigns &amp; Search Optimization</h2>
+            <dl class="case-study-details">
+              <dt>Project need</dt>
+              <dd>Improve search visibility and bring in qualified leads through paid campaigns.</dd>
+              <dt>My role</dt>
+              <dd>Ran campaigns on Meta and Google and worked on on-page and off-page SEO.</dd>
+              <dt>Delivered</dt>
+              <dd>Targeted ad campaigns and SEO improvements across site content and off-site signals.</dd>
+            </dl>
 
             <div class="card-actions-area">
-              <a href="https://google.com" target="_blank" class="journal-link-btn link-btn-primary">Ad Strategy &rarr;</a>
-              <a href="contact.html" class="journal-link-btn link-btn-secondary">Audit Site &rarr;</a>
+              <a href="contact.html?service=ads-seo" class="journal-link-btn link-btn-primary">Request Ad Strategy &rarr;</a>
             </div>
           </div>
         </article>
@@ -242,22 +220,21 @@
 
           <div class="journal-card-top">
             <span class="card-category-pill">Client BizDev</span>
-            <span class="card-entry-stamp">FILE #06</span>
           </div>
 
           <div class="journal-card-body">
-            <h3>Account Leadership &amp; Client Retainers</h3>
-            <p class="card-short-desc">Client relationship stewardship, discovery pitches, structured milestone reports, and CRM pipeline hygiene delivering long-term retainer retention.</p>
-
-            <div class="card-tags-row">
-              <span class="card-micro-tag">100% Retention</span>
-              <span class="card-micro-tag">CRM Governance</span>
-              <span class="card-micro-tag">BizDev Focus</span>
-            </div>
+            <h2>Account Leadership &amp; Client Retainers</h2>
+            <dl class="case-study-details">
+              <dt>Project need</dt>
+              <dd>Keep client accounts and new business opportunities organized across milestones.</dd>
+              <dt>My role</dt>
+              <dd>Managed client relationships, prepared discovery pitches, and maintained the CRM pipeline.</dd>
+              <dt>Delivered</dt>
+              <dd>Client milestone reports and regular pipeline updates.</dd>
+            </dl>
 
             <div class="card-actions-area">
-              <a href="contact.html" class="journal-link-btn link-btn-primary">Client Deck &rarr;</a>
-              <a href="contact.html" class="journal-link-btn link-btn-secondary">Connect &rarr;</a>
+              <a href="contact.html?service=bizdev" class="journal-link-btn link-btn-primary">Request Client Deck &rarr;</a>
             </div>
           </div>
         </article>

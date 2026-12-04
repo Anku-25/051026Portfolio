@@ -3,15 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ankita Mishra | Digital Marketer & Growth Strategist</title>
-  <meta name="description" content="Portfolio of Ankita Mishra - Results-Driven Digital Marketer specializing in SEO, Google Ads, and Paid Social.">
+  <title>Ankita Mishra | Digital Marketer &amp; Growth Strategist</title>
+  <meta name="description" content="Portfolio of Ankita Mishra - Results-Driven Digital Marketer specializing in WordPress, SEO, Paid Ads, and Growth Strategy.">
+  <meta property="og:title" content="Ankita Mishra | Digital Marketer &amp; Growth Strategist">
+  <meta property="og:description" content="Portfolio of Ankita Mishra - 14+ custom WordPress websites, full-funnel SEO, Paid Ads, Canva brand kits, and CRM growth systems.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/photo.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2385181F'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='34' fill='%23E5A823'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&family=Fredoka:wght@600;700&display=swap">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
 
-  <!-- HEADER / NAVBAR: Left: Ankita Mishra | Right: 3 Lines with Torn Page Dropdown -->
-  <nav class="navbar">
+  <nav class="navbar" aria-label="Primary">
     <div class="container nav-container">
       
       <!-- Left: Name -->
@@ -19,9 +27,9 @@
         <span class="nav-name-dot"></span> Ankita Mishra
       </a>
 
-      <!-- Right: 3 Lines with Torn Page Dropdown Menu -->
+      <!-- Inline navigation on desktop and torn-paper menu on mobile -->
       <div class="nav-menu-wrapper" id="navMenuWrapper">
-        <button class="hamburger-btn" aria-label="Open Navigation Menu" id="hamburgerBtn">
+        <button type="button" class="hamburger-btn" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="tornDropdown" id="hamburgerBtn">
           <span class="hamburger-line"></span>
           <span class="hamburger-line"></span>
           <span class="hamburger-line"></span>
@@ -29,16 +37,16 @@
 
         <!-- Torn Journal Page Dropdown in the Corner -->
         <div class="torn-page-dropdown" id="tornDropdown">
-          <div class="torn-dropdown-tape"></div>
+          <div class="torn-dropdown-tape" aria-hidden="true"></div>
 
           <div class="torn-dropdown-content">
-            <a href="index.html" class="torn-menu-link active">Home</a>
+            <a href="index.html" class="torn-menu-link" aria-current="page">Home</a>
             <a href="work.html" class="torn-menu-link">Work</a>
-            <a href="contact.html" class="torn-menu-link">Contact Us</a>
+            <a href="contact.html" class="torn-menu-link">Contact</a>
           </div>
 
           <!-- Ripped Paper Bottom Deckle Edge -->
-          <svg class="torn-bottom-edge" viewBox="0 0 220 24" preserveAspectRatio="none">
+          <svg class="torn-bottom-edge" viewBox="0 0 220 24" preserveAspectRatio="none" aria-hidden="true">
             <path d="M 0 0 L 220 0 L 220 8 Q 205 18 190 6 Q 175 22 160 10 Q 145 20 130 8 Q 115 22 100 12 Q 85 24 70 8 Q 55 18 40 6 Q 25 20 10 8 L 0 16 Z" />
           </svg>
         </div>
@@ -47,33 +55,8 @@
     </div>
   </nav>
 
-  <!-- PURE WHITE HERO BANNER WITH CINEMATIC CRACK + BRUSH INTRO -->
+  <!-- PURE WHITE HERO BANNER -->
   <section class="calm-hero-banner" id="heroBanner">
-
-    <!-- ① DARK OVERLAY — starts opaque, cracks through it, then fades out -->
-    <div class="banner-dark-overlay" id="bannerDarkOverlay" aria-hidden="true">
-
-      <!-- CRACK LINES SVG (radiate from center 600,250 of 1200×500 viewBox) -->
-      <svg class="banner-crack-svg" viewBox="0 0 1200 500" preserveAspectRatio="none">
-        <!-- 8 Main cracks from center -->
-        <path class="crack cl-1" pathLength="1" d="M600,250 L680,190 L760,130 L870,80 L970,20"/>
-        <path class="crack cl-2" pathLength="1" d="M600,250 L595,170 L578,90 L605,0"/>
-        <path class="crack cl-3" pathLength="1" d="M600,250 L520,190 L430,120 L300,55 L160,10"/>
-        <path class="crack cl-4" pathLength="1" d="M600,250 L490,247 L370,235 L220,245 L40,242"/>
-        <path class="crack cl-5" pathLength="1" d="M600,250 L510,315 L400,390 L260,460 L80,500"/>
-        <path class="crack cl-6" pathLength="1" d="M600,250 L612,330 L595,415 L618,500"/>
-        <path class="crack cl-7" pathLength="1" d="M600,250 L695,318 L808,392 L945,472 L1120,500"/>
-        <path class="crack cl-8" pathLength="1" d="M600,250 L722,255 L860,243 L1010,254 L1190,250"/>
-        <!-- 4 Branch cracks -->  
-        <path class="crack cl-b1" pathLength="1" d="M762,130 L800,100 L842,122"/>
-        <path class="crack cl-b2" pathLength="1" d="M432,120 L390,90 L358,116"/>
-        <path class="crack cl-b3" pathLength="1" d="M806,392 L844,418 L824,448"/>
-        <path class="crack cl-b4" pathLength="1" d="M402,390 L366,412 L378,448"/>
-      </svg>
-
-      <!-- ② BURST FLASH (fires when cracks complete) -->
-      <div class="banner-burst-flash" id="bannerBurstFlash" aria-hidden="true"></div>
-    </div>
 
     <!-- AUTHENTIC RIPPED JOURNAL KRAFT PAPER CORNERS (NATURAL MULTI-LAYER KRAFT & PARCHMENT) -->
     <svg class="ripped-journal-corner ripped-corner-tl" viewBox="0 0 240 200" fill="none">
@@ -201,10 +184,13 @@
     <!-- Grain / paper texture noise overlay -->
     <div class="banner-grain-overlay" aria-hidden="true"></div>
 
-    <!-- DEAD-CENTER: PURE, CLEAN, CUTE DARK RED "portfolio" (NO EXTRA TEXT) -->
     <div class="banner-center-box">
       <h1 class="banner-portfolio-title">portfolio</h1>
       <p class="banner-subtitle">Digital Marketing &amp; Growth Strategy</p>
+      <div class="banner-actions">
+        <a href="work.html" class="btn btn-primary">View My Work <span aria-hidden="true">&rarr;</span></a>
+        <a href="contact.html" class="btn btn-secondary">Get in Touch</a>
+      </div>
     </div>
 
   </section>
@@ -248,7 +234,7 @@
 
           <!-- Polaroid Photo Frame -->
           <div class="polaroid-photo-wrapper">
-            <img src="assets/photo.png" alt="Ankita Mishra" class="polaroid-real-photo">
+            <img src="assets/photo.png" alt="Ankita Mishra" class="polaroid-real-photo" decoding="async">
           </div>
 
           <div class="polaroid-caption-small">
@@ -263,7 +249,7 @@
       <div class="journal-right-column">
         
         <!-- Big Bold Uppercase Headline (HELLO! I AM ANKITA!) -->
-        <h1 class="journal-main-title">HELLO! I AM ANKITA!</h1>
+        <h2 class="journal-main-title">HELLO! I AM ANKITA!</h2>
 
         <!-- Two-Column Editorial Spread -->
         <div class="journal-columns-wrapper">
@@ -395,8 +381,8 @@
         <h2 class="playbook-journal-title">Services &amp; Proven <span class="highlight-yellow">Capabilities</span></h2>
         <p class="playbook-journal-sub">Tactile, battle-tested marketing and web systems engineered to generate predictable pipeline and compounding revenue.</p>
         <div class="journal-handwritten-callout">
-          <span class="handwrite-text">swipe or click arrows to explore all 6 systems</span>
-          <span class="handwrite-arrow">&rarr;</span>
+          <span class="handwrite-text">scroll to explore all six capabilities</span>
+          <span class="handwrite-arrow" aria-hidden="true">&rarr;</span>
         </div>
       </div>
 
@@ -404,17 +390,17 @@
       <div class="playbook-carousel-container">
 
         <!-- Carousel Navigation Controls Bar -->
-        <div class="carousel-controls-bar">
-          <div class="carousel-counter" id="carouselCounter">
-            <span class="counter-current">01</span> <span class="counter-sep">/</span> <span class="counter-total">06</span>
+        <div class="carousel-controls-bar" hidden>
+          <div class="carousel-counter" aria-hidden="true">
+            <span class="counter-current">01</span> <span class="counter-sep">/</span> <span class="counter-total"></span>
           </div>
           <div class="carousel-nav-buttons">
-            <button class="carousel-nav-btn btn-prev" id="playbookPrevBtn" aria-label="Previous Slide">
+            <button type="button" class="carousel-nav-btn btn-prev" id="playbookPrevBtn" aria-label="Previous carousel position" aria-controls="playbookCarouselWrapper">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="15 18 9 12 15 6"></polyline>
               </svg>
             </button>
-            <button class="carousel-nav-btn btn-next" id="playbookNextBtn" aria-label="Next Slide">
+            <button type="button" class="carousel-nav-btn btn-next" id="playbookNextBtn" aria-label="Next carousel position" aria-controls="playbookCarouselWrapper">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="9 18 15 12 9 6"></polyline>
               </svg>
@@ -423,7 +409,7 @@
         </div>
 
         <!-- Carousel Track Wrapper (Smooth Touch & Mouse Scroll Track) -->
-        <div class="playbook-carousel-track-wrapper" id="playbookCarouselWrapper">
+        <div class="playbook-carousel-track-wrapper" id="playbookCarouselWrapper" role="region" aria-label="Playbook capabilities" tabindex="0">
           <div class="playbook-carousel-track" id="playbookCarouselTrack">
 
             <!-- Card 1: WordPress Web Development (Cream Scorecard Style) -->
@@ -616,14 +602,7 @@
         </div>
 
         <!-- Carousel Pagination Dots -->
-        <div class="carousel-dots-container" id="playbookCarouselDots">
-          <button class="carousel-dot active" aria-label="Go to capability 1" data-index="0"></button>
-          <button class="carousel-dot" aria-label="Go to capability 2" data-index="1"></button>
-          <button class="carousel-dot" aria-label="Go to capability 3" data-index="2"></button>
-          <button class="carousel-dot" aria-label="Go to capability 4" data-index="3"></button>
-          <button class="carousel-dot" aria-label="Go to capability 5" data-index="4"></button>
-          <button class="carousel-dot" aria-label="Go to capability 6" data-index="5"></button>
-        </div>
+        <div class="carousel-dots-container" id="playbookCarouselDots" role="group" aria-label="Carousel positions" hidden></div>
 
       </div>
 

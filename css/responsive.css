@@ -13,23 +13,6 @@
     font-size: clamp(4.5rem, 13vw, 8.5rem);
   }
 
-
-
-  .metrics-banner {
-    grid-template-columns: repeat(2, 1fr);
-    row-gap: 24px;
-  }
-
-  .metric-item:nth-child(2) {
-    border-right: none;
-  }
-
-  .services-grid,
-  .playbook-grid {
-    grid-template-columns: 1fr;
-    gap: 38px;
-  }
-
   .playbook-cta-banner {
     flex-direction: column;
     text-align: center;
@@ -42,22 +25,64 @@
   }
 
   .projects-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .contact-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 768px) {
+  .navbar .nav-container {
+    flex-wrap: wrap;
+    gap: 6px 16px;
+  }
+
   .nav-name {
     font-size: 1.3rem;
   }
 
-  .torn-page-dropdown {
+  .has-menu-toggle .hamburger-btn {
+    display: flex;
+  }
+
+  .has-menu-toggle .torn-page-dropdown {
+    position: absolute;
+    top: calc(100% + 6px);
     right: 0;
     width: 200px;
+    background: var(--color-white);
+    border: 1.5px solid rgba(38, 28, 20, 0.12);
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+    box-shadow: 0 10px 30px rgba(38, 28, 20, 0.15);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px) scale(0.96);
+    transform-origin: top right;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+
+  .has-menu-toggle.is-open .torn-page-dropdown {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+
+  .has-menu-toggle .torn-dropdown-tape,
+  .has-menu-toggle .torn-bottom-edge {
+    display: block;
+  }
+
+  .has-menu-toggle .torn-dropdown-content {
+    flex-direction: column;
+    gap: 8px;
+    padding: 24px 18px 12px;
+  }
+
+  .has-menu-toggle .torn-menu-link {
+    font-size: 1.25rem;
   }
 
   .calm-hero-banner {
@@ -75,11 +100,6 @@
     height: 100px;
   }
 
-  .credentials-grid {
-    grid-template-columns: 1fr;
-  }
-
-
   .marketing-doodle {
     opacity: 0.85;
   }
@@ -87,26 +107,6 @@
   .doodle-funnel,
   .doodle-search {
     display: none;
-  }
-
-  .metrics-banner {
-    grid-template-columns: 1fr;
-    padding: 24px 18px;
-  }
-
-  .metric-item {
-    border-right: none;
-    border-bottom: 1.5px dashed rgba(38, 28, 20, 0.2);
-    padding-bottom: 16px;
-  }
-
-  .metric-item:last-child {
-    border-bottom: none;
-    padding-bottom: 0;
-  }
-
-  .services-grid {
-    grid-template-columns: 1fr;
   }
 
   .card-inner {
@@ -126,7 +126,7 @@
   }
 
   .projects-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 24px;
   }
 
@@ -152,7 +152,7 @@
   }
 
   .form-row-2col {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0;
   }
 
@@ -164,5 +164,11 @@
 
   .channel-link-text {
     font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .banner-actions .btn {
+    width: 100%;
   }
 }

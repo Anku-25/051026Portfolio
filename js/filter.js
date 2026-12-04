@@ -1,38 +1,56 @@
-// ===================================================================
-// PROJECT FILTER JAVASCRIPT - Dynamic category switching
-// ===================================================================
-
 document.addEventListener('DOMContentLoaded', () => {
-  const filterButtons = document.querySelectorAll('.journal-tab-btn, .filter-btn');
-  const projectCards = document.querySelectorAll('.journal-work-card, .project-card');
+  const toolbar = document.querySelector('.journal-filter-tabs');
+  const grid = document.getElementById('projectsGrid');
+  const resultCount = document.getElementById('projectFilterStatus');
+  if (!toolbar || !grid || !resultCount) return;
 
-  if (!filterButtons.length || !projectCards.length) return;
+  const buttons = Array.from(toolbar.querySelectorAll('[data-filter]'));
+  const cards = Array.from(grid.querySelectorAll('[data-category]'));
 
-  filterButtons.forEach(button => {
-    button.addEventListener('click', () => {
-      // 1. Update Active State on Buttons
-      filterButtons.forEach(btn => btn.classList.remove('active'));
-      button.classList.add('active');
+  function activateFilter(activeButton) {
+    buttons.forEach(button => {
+      const isActive = button === activeButton;
+      button.setAttribute('aria-pressed', String(isActive));
+      button.tabIndex = isActive ? 0 : -1;
+    });
 
-      const filterValue = button.getAttribute('data-filter');
+    const category = activeButton.dataset.filter;
+    let visibleCount = 0;
 
-      // 2. Filter Project Cards with Smooth Tactile Fade Animation
-      projectCards.forEach(card => {
-        const cardCategory = card.getAttribute('data-category');
+    cards.forEach(card => {
+      card.hidden = category !== 'all' && card.dataset.category !== category;
+      if (!card.hidden) visibleCount += 1;
+    });
 
-        if (filterValue === 'all' || cardCategory === filterValue) {
-          card.style.display = 'flex';
-          card.style.opacity = '0';
-          card.style.transform = 'translateY(12px)';
-          setTimeout(() => {
-            card.style.transition = 'opacity 0.28s ease, transform 0.28s ease';
-            card.style.opacity = '1';
-            card.style.transform = 'translateY(0)';
-          }, 30);
-        } else {
-          card.style.display = 'none';
-        }
-      });
+    resultCount.textContent = 'Showing ' + visibleCount + ' of ' + cards.length + ' work examples.';
+  }
+
+  buttons.forEach((button, index) => {
+    button.addEventListener('click', () => activateFilter(button));
+    button.addEventListener('keydown', event => {
+      let nextIndex;
+      switch (event.key) {
+        case 'ArrowLeft':
+          nextIndex = (index - 1 + buttons.length) % buttons.length;
+          break;
+        case 'ArrowRight':
+          nextIndex = (index + 1) % buttons.length;
+          break;
+        case 'Home':
+          nextIndex = 0;
+          break;
+        case 'End':
+          nextIndex = buttons.length - 1;
+          break;
+        default:
+          return;
+      }
+      event.preventDefault();
+      activateFilter(buttons[nextIndex]);
+      buttons[nextIndex].focus();
     });
   });
+
+  toolbar.closest('.journal-filter-bar').hidden = false;
+  activateFilter(buttons[0]);
 });
